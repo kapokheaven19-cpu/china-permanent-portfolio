@@ -1,7 +1,34 @@
 ---
 name: china-permanent-portfolio
-description: 中国版永久投资组合 — Harry Browne 永久组合的A股/港股/国债/黄金/现金实践版。核心思想：25%×4资产，全天候、抗通胀、零管理。可实操（设计兼容券商API）。触发场景：用户提到"永久组合"、"Permanent Portfolio"、"全天候配置"、"中国版永久投资"、"永久投资组合"、"资产配置"。
+description: 中国版永久投资组合 — Harry Browne永久组合的A股实践版。触发：用户提到"永久组合"、"Permanent Portfolio"、"全天候配置"、"中国版永久投资"、"资产配置"。
 ---
+## 项目状态
+- 仓库: github.com/kapokheaven19-cpu/china-permanent-portfolio (public)
+- 工作目录: ~/.hermes/skills/research/china-permanent-portfolio
+- DB: data/portfolio.db (SQLite)
+- 已完成: SKILL.md, schema.sql, config.py, data_fetcher.py, signal_generator.py, position_sizer.py, backtest_engine.py, performance.py, portfolio_utils.py, push.py, pipeline.py
+
+## 四大核心资产配置
+- 000300.SS: 沪深300 (25%) — stock
+- 019547.SH: 超长期国债30年 (25%) — bond
+- 518880.XSHG: 黄金ETF (25%) — gold
+- 511850.XSHG: 货币基金 (25%) — cash
+
+## 数据源踩坑记录
+**yfinance** (主源):
+- 限速: YFRateLimitError，短时间内多次请求触发
+- 解决: 每次请求间加 5s+ delay，或批量请求后缓存
+- 中国股票代码格式: 000300.SS (上交所) / 000001.SZ (深交所)
+
+**akshare** (备源):
+- eastmoney push2his.eastmoney.com: proxy问题，RemoteDisconnected
+- Sina接口: ETF代码(518880,511850等)返回空数据，只适合A股个股
+- 推荐替代方案: fund_etf_hist_em() (Eastmoney ETF页面) 或 baostock (无token免费A股)
+- 安装: pip3 install akshare --quiet
+
+**eastmoney直连**: curl返回exit code 52 (empty reply)，Python requests可能成功但不稳定
+
+**网络故障时的备选**: 手动CSV导入 (data/manual/ 目录)
 
 # China Permanent Portfolio — SKILL.md
 

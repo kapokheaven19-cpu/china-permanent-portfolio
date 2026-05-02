@@ -22,44 +22,44 @@ class Asset:
 ASSETS: Dict[str, Asset] = {
     "stock": Asset(
         name="沪深300",
-        ticker="000300.SS",      # Yahoo格式：沪深300指数
+        ticker="sh510300",       # 沪深300ETF（腾讯财经格式）
         market="XSHG",
         asset_class="stock",
         weight=0.25,
-        notes="沪深300指数（Yahoo: 000300.SS，可换成 510310.SS ETF）"
+        notes="沪深300 ETF（510300）"
     ),
     "bond": Asset(
         name="国债30",
-        ticker="512880.SS",      # 国债30ETF（Yahoo格式）
-        market="SH",
+        ticker="sh511010",       # 国债ETF（腾讯财经格式）
+        market="XSHG",
         asset_class="bond",
         weight=0.25,
-        notes="国债ETF，可换成 511010.SS"
+        notes="国债ETF（511010）"
     ),
     "gold": Asset(
         name="黄金ETF",
-        ticker="518880.SS",
+        ticker="sh518880",
         market="XSHG",
         asset_class="gold",
         weight=0.25,
-        notes="黄金ETF（华安黄金）"
+        notes="黄金ETF（华安黄金518880）"
     ),
     "cash": Asset(
         name="货币基金",
-        ticker="511850.SS",
+        ticker="sh511990",
         market="XSHG",
         asset_class="cash",
         weight=0.25,
-        notes="现金管理，货币基金ETF"
+        notes="货币基金ETF（华安现金管理511990）"
     ),
 }
 
 # 备用资产映射（当主 ETF 数据不可用时，Yahoo 格式 .SS/.SZ）
 FALLBACK_ASSETS: Dict[str, List[str]] = {
-    "stock": ["510310.SS", "159919.SZ", "000300.SS"],  # 沪深300 ETF
-    "gold":  ["518800.SS", "159934.SZ"],
-    "bond":  ["511010.SS", "511030.SS"],
-    "cash":  ["511880.SS", "511850.SS"],
+    "stock": ["sh510300", "sh510310", "sz159919"],  # 沪深300 ETF
+    "gold":  ["sh518880", "sh518800", "sz159934"],
+    "bond":  ["sh511010", "sh511030"],
+    "cash":  ["sh511990", "sh511880"],
 }
 
 # ========================
